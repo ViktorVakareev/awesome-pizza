@@ -1,4 +1,10 @@
-# Awesome Pizza API
+# Pizza App Playwright Tests
+
+Playwright + TypeScript test suite for a small Express/vanilla JS pizza-ordering app: UI, API, E2E, accessibility (axe), mobile and security tests built from a written test plan, plus Vitest unit tests, a Bruno API collection and Swagger docs. Known app defects are documented as expected-failure tests.
+
+**Topics:** `playwright` · `typescript` · `test-automation` · `e2e-testing` · `api-testing` · `vitest` · `unit-testing` · `bruno` · `swagger` · `openapi` · `accessibility-testing` · `axe-core` · `page-object-model` · `express` · `nodejs` · `qa` · `test-plan` · `security-testing` · `claude-code`
+
+## The App
 
 A RESTful API for managing daily menu and pizza orders built with Express.js and TypeScript.
 
@@ -237,6 +243,17 @@ npx vitest           # watch mode
 - Tests named `§5.x` cover known defects from `TEST_PLAN.md` and are marked `it.fails()`. They pass while the bug exists; once it's fixed, Vitest reports them as failing, so remove `.fails`.
 
 The Playwright end-to-end, UI and API suites, and the Bruno collection, are described in `CLAUDE.md` and `TEST_PLAN.md`.
+
+## Gherkin Scenarios
+
+`features/` describes the main business rules in Gherkin, for readers who don't read code:
+
+| File | Covers |
+|---|---|
+| `features/order-lifecycle.feature` | Placing an order, the Place Order button rule, status actions, delivery and cancellation |
+| `features/order-validation.feature` | API validation rules and their exact error messages |
+
+They are documentation, not a runnable suite: each scenario is tagged with its `TEST_PLAN.md` ID (for example `@UI-ORD-03`), and that ID names the Playwright or Vitest test that automates it. Scenarios tagged `@defect` describe the correct behaviour for a known defect (TEST_PLAN §5), so they would fail today. To run them, add [playwright-bdd](https://github.com/vitalets/playwright-bdd) and step definitions.
 
 ## Testing the API
 
